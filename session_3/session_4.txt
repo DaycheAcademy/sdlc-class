@@ -1,0 +1,125 @@
+in case you face timeout / need VPN to install any of the modules in the last session:
+
+pip install fastapi uvicorn -i https://mirror2.chabokan.net/pypi/simple/
+https://mirror2.chabokan.net/pypi/simple
+https://mirror-pypi.runflare.com/simple
+https://pypi.hyperclouds.ir/simple
+
+pip config list
+pip config set global.index-url https://mirror2.chabokan.net/pypi/simple/
+
+===========================================================================
+
+
+
+pytest fixtures
+----------------
+
+fixtures: if you need to share resources or object across multiple test file / test case,
+then just write it once as a fixture and use it multiple times.
+
+--------------
+from pytest import fixture
+
+@fixture
+def sample_numbers() -> list[int]:
+    return [10, 20, 30]
+--------------
+
+Note: conftest.py : special file: to share fixtures. resources defined in this
+                    file are 'implicitly' shared across all test cases within the file scope.
+
+Note: tmp_path : a temporary path defined and recognized by pytest
+                 temporary objects / resources defined during running test cases are stored and managed here
+                 type: pathib.Path
+                 destroyed once the test is finished
+
+
+Note: testing api:
+                we need to define a client in test cases
+                client definition :
+
+                from pytest import fixture
+                from fastapi.testclient import TestClient
+                from collections.abc import Iterator
+                from app.main import app
+
+                @fixture
+                def client() -> Iterator[TestClient]:
+                    with TestClient(app) as test_client:
+                        yield test_client
+
+                THEN:
+
+                def test_api_health_returns_ok(client):
+                    response = client.get('/health')
+                    assert response.status_code == 200
+                    assert response.json() == {'status': 'ok'}
+
+Note: to use Testclient you need httpx2 module: install it with : pip install httpx2
+
+Note: monkeypatch: pytest's builtin fixture to change environment variable values
+                   just for test purposes.
+
+
+pytest commands mostly used so far:
+    - python -m pytest (python3 -m pytest -> in linux) : runs all discovered tests
+    - python -m pytest -v
+    - python -m pytest -q : shorter report
+    - python -m pytest -x : stops immediately after the first error
+    - python -m pytest --max-fails=3  (--maxfail=3)
+    - python -m pytest -k 'health'
+    - python -m pytest .\tests\test_config.py
+    - python -m pytest .\tests\test_config.py::test_fallback_app_mode_env
+    - python -m pytest --fixtures : display all fixtures within the scope
+
+
+Note: DO NOT use assert as a means for checking a condition
+     - optimized mode execution (Level 1):
+        python -O path_to_the_file.py (disregards assertion)
+     - optimized mode execution (Level 2):
+        python -OO path_to_the_file.py (disregards docstrings as well)
+
+
+==================================
+AAA : Arrange, Act, Assert
+every test cases MUST follow AAA rule.
+
+Arrange: all actions done prior to writing the code that are actually going to be tested
+         preparing input / output / writing fixtures , ....
+
+Act: perform the behaviour
+     calling HTTP requests, functions, methods, ...
+
+Assert: testing the outcome
+
+example:
+
+    @fixture
+    def client() -> Iterator[TestClient]:
+        with TestClient(app) as test_client:
+            yield test_client
+
+    def test_api_health_returns_ok(client):
+        # Arrange -> writing the fixture
+
+        # Act: calling http request
+        response = client.get('/health')
+
+        # Assert
+        assert response.status_code == 200
+        assert response.json() == {'status': 'ok'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

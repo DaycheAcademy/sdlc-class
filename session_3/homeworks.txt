@@ -1,0 +1,10 @@
+API Routers:
+- dependencies = [Depends(...)]
+- responses = {...}
+- response_model = ...
+
+---------------------------------
+
+research : setuptools , wheel
+
+---------------------------------

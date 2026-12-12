@@ -1,0 +1,46 @@
+CMAPSS_RUL/
+    - app/
+        - __init__.py
+        - main.py  # application main file
+        - core/
+            - __init__.py
+            - config.py     # validated environment configuration
+            - security.py   # password hashes, JWT
+        - db/
+            - __init__.py
+            - base.py
+            - session.py
+        - models/
+            - __init__.py
+            - user.py
+            - machine.py
+        - schemas/
+            - __init__.py
+        - routers/
+            - __init__.py
+            - health.py
+            - machines.py
+        - repositories/
+            - __init__.py
+        - ml/
+            - __init__.py
+
+    - migrations/   # alembic schema and migration files
+    - tests/
+        - __init__.py
+        - conftest.py   # fixtures
+        - test_api.py
+        - test_config.py
+
+    - .env
+    - .env.example
+    - .gitignore
+    - pyproject.toml
+    - alembic.ini
+    - README.md
+    - requirements.txt
+
+
+
+
+

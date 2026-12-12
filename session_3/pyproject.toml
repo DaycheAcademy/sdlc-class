@@ -1,0 +1,23 @@
+[build-system]
+build-backend = 'setuptools.build_meta'
+requires = ['setuptools >= 80.0', 'wheel >= 0.47']
+
+[project]
+name = 'cmapss_rul'
+version = '0.1.1'
+requires-python = '>= 3.11'
+dependencies = ['fastapi[standard] >= 0.162, < 1']
+description = "predictive maintenance model based on NASA's CMAPSS dataset"
+authors = [
+    {name = 'mehdi shokri', email = 'mymail@example.com'},
+    {name = 'arefe kabiri', email = 'kabiri@gmail.com'},
+    {name = 'saeed akbari', email = 'akbari@gmail.com'},
+]
+readme = 'README.md'
+
+[project.urls]
+Homepage = 'https://dayche.com'
+Documentation = 'https://binarysolutions.ir'
+
+[tool.fastapi]
+entrypoint = 'app.main:app'

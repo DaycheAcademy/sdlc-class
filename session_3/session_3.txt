@@ -1,0 +1,68 @@
+
+fastAPI
+-------
+
+function definition: def , async def
+concurrency in python: multi-threading, multiprocessing, asyncio
+
+once you wrote your APIs:
+run the server: python -m uvicorn main:app --reload
+test your API: Invoke-RestMethod -Uri "http://127.0.0.1:8000/health" -Method Get
+
+3 ways to view your API schema:
+
+- "http://127.0.0.1:8000/docs"
+- "http://127.0.0.1:8000/redoc"
+- "http://127.0.0.1:8000/openapi.json"
+
+---------------------------
+
+fastAPI : Pydantic, Starlette
+
+Path Parameters, Query Parameters
+-------------
+Note:
+    - Base URL: "http://127.0.0.1:8000" -> "https://mysite.com/api/v1"
+
+Query Parameters: Invoke-RestMethod -Uri "http://127.0.0.1:8000/search?limit=100&offset=10"
+Path Parameters: curl.exe -i "http://127.0.0.1:8005/machines/5"
+
+
+
+==========================
+TDD:
+
+module: pytest
+test case: checks ONLY 'ONE' specific behavior
+unit test: tests an isolated scope (usually a function) within our program.
+integration test: checks and verifies that multiple components work together.
+API test: checks if an HTTP boundary upholds.
+
+test module: must starts with "test_*.py" (and "*_test.py")
+test functions: must start with "test_"
+
+TDD -> RED, GREEN, REFACTOR
+
+-after creating your tests: python -m pytest -v
+-inspecting test cases without executing them: python -m pytest --collect-only -q
+-run only tests that follows a certain pattern: python -m pytest -v -k "positive"
+-defining parameterized testing:
+@pytest.mark.parametrize(
+    "a,b,result",
+    [(2,3,5),
+     (-2,-5,-8),
+     (100,-30,70),
+     (0,0,0)])
+-testing if an exception is raised correctly: (using context manager)
+with pytest.raises(ZeroDivisionError, match="division by zero"):
+
+
+
+
+
+
+
+
+
+
+

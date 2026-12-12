@@ -1,0 +1,79 @@
+
+fastAPI:
+
+uvicorn main:app --reload --port 8005
+=> http://127.0.0.1:8005/docs -> swagger UI
+=> http://127.0.0.1:8005/redoc
+=> http://127.0.0.1:8005/openapi.json
+
+API Routers:
+
+from fastapi import APIRouter
+router = APIRouter(tags=['health'])
+
+- router is NOT a separate api instance (not like 'app')
+- router is not a separate server
+- groups APIs based on scope / path
+
+
+router = APIRouter(prefix='/machines', tags=['machines'])
+- prefix: prepend to all APIs that matches the tags
+
+H.W. :
+- dependencies = [Depends(...)]
+- responses = {...}
+- response_model = ...
+
+---------------------------------
+config files:
+
+- database URL
+- secrets, password, tokens, ...
+- settings, configurations
+
+-> hardcoding these parameters is a mistake !
+     - pushing your code to github will showcase all your secrets / settings
+     - environment variables differ from project to project
+
+TOML File:
+(https://toml.io/en/)
+(https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
+- python will recognize a file named: pyproject.toml
+
+===================
+[build-system]
+build-backend = 'setuptools.build-meta'
+requires = ['setuptools >= 80.0', 'wheel >= 0.47']
+
+EQUIVALENT TO:
+
+build-system = {'build-backend' = 'setuptools.build-meta',
+                'requires' = ['setuptools >= 80.0', 'wheel >= 0.47']
+                }
+===================
+
+
+===================
+[project]
+name = 'CMAPSS RUL'
+version = '0.1.1'
+requires-python = '>= 3.12'
+[project.url]
+
+EQUIVALENT TO:
+
+project = {name = 'CMPASS RUL',
+           version = '0.1.1',
+           requires-python = '>= 3.12',
+           url = {
+           }
+           }
+
+Note: install toml file:
+        python -m pip install -e ".[dev]"
+
+----------------------------
+Note: requirements.txt  (dependency management)
+    - contains third party packages / modules used in the project
+    - if a user is about to use your code, to install dependencies:
+        - pip install -r requirements.txt

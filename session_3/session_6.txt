@@ -1,0 +1,60 @@
+
+Environment variables:
+
+rule of thumb: env names: usually start with a fixed prefix (APP_)
+               all capital snake_case
+
+$env:APP_TOKEN_MINUTES=45
+
+environment variables always deal with project settings
+related to the [dev], [test], [prod] env (and NOT code parameters)
+
+config.py -> always is placed in: app->core->config.py
+config.py reads env variable values from .env file
+
+core package: collects and implements application-wide infrastructure and
+configuration and security-helpers.
+
+==========================
+
+env source precedence:
+1 - Settings(token_minutes=30)  # explicit argument passed to Settings()
+2 - $env:APP_TOKEN_MINUTES=45  # os environment values
+3 - APP_TOKEN_MINUTES=50  # inside .env file
+4 - Default from Settings class
+
+========================
+
+Note: creating random secret keys in Javascript:
+Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('')
+
+remaining * : unit tests for config.py (IMPORTANT)
+1 - reset_settings_cache
+2 - read_and_load_environment_variables
+3 - reject_invalid_env_variable
+4 - reject_invalid_token_minute_value
+5 - source_precedence
+
+
+Note: fail fast: facing errors from invalid env settings BEFORE
+                 anything else happens.
+
+=========================
+
+ORM: Object Relational Mapper (Mapping)
+Maps classes and functions into database tables and rows.
+
+fastapi -> orm -> sqlAlchemy
+
+Engine: central managing object that deals with connections and resources
+ORM Model: Python class that maps into a database table
+Pydantic schema: deals with API boundaries, NOT a table
+Session: mapper that tracks everything related to the ORM instance, NOT an authentication session
+
+
+
+
+
+
+
+
